@@ -55,3 +55,4 @@ npm run backup        # Safe SQLite VACUUM INTO snapshot in data/backups/
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Production hardening, TLS proxy setup, backups, and operations.
 
 > Note: No web application can be guaranteed 100% secure. Security requires continuous testing, monitoring, dependency updates, and proper deployment configuration.
+"# basics" 
