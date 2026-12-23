@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Account and security — Daybook</title>
+    <script src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <aside id="sidebar" class="sidebar" aria-label="Account navigation">
+        <div class="sidebar-brand">
+          <a class="brand" href="/app">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+            </span>
+            <span>Daybook</span>
+          </a>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        </div>
+
+        <nav class="sidebar-section">
+          <a href="/app" class="nav-item">
+            <span class="nav-icon" data-icon="list"></span>
+            <span>Back to tasks</span>
+          </a>
+          <a href="/settings" class="nav-item active">
+            <span class="nav-icon" data-icon="settings"></span>
+            <span>Account and security</span>
+          </a>
+          <a id="admin-nav-link" href="/admin" class="nav-item hidden">
+            <span class="nav-icon" data-icon="shield"></span>
+            <span>Admin panel</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-footer">
+          <button id="logout-btn" type="button" class="nav-item">
+            <span class="nav-icon" data-icon="logout"></span>
+            <span>Sign out</span>
+          </button>
+          <div class="user-pill">
+            <span class="dot dot-moss"></span>
+            <span id="user-email" class="user-pill-email">Loading...</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="sidebar-toggle" class="icon-btn sidebar-toggle" type="button" aria-label="Open navigation">
+              <span data-icon="menu"></span>
+            </button>
+            <h1 class="topbar-title">Account and security</h1>
+          </div>
+        </header>
+
+        <main id="main-content" class="content">
+          <div class="settings-grid">
+            <section class="card-section">
+              <h2>Profile and appearance</h2>
+              <p class="card-desc">Update your display name and saved theme preference.</p>
+              <form id="profile-form" class="auth-form">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="label" for="displayName">Display name</label>
+                    <input id="displayName" name="displayName" class="input" type="text" maxlength="80" required />
+                  </div>
+                  <div class="field">
+                    <label class="label" for="themePreference">Theme</label>
+                    <select id="themePreference" name="themePreference" class="select">
+                      <option value="system">System default</option>
+                      <option value="light">Light</option>
+                      <option value="dark">Dark</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">Save profile</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card-section">
+              <div class="panel-head">
+                <div>
+                  <h2>Multi-factor authentication (TOTP)</h2>
+                  <p class="card-desc">Protect sign-in with an authenticator app. QR codes are generated locally on this server.</p>
+                </div>
+                <span id="mfa-status-badge" class="badge">Loading</span>
+              </div>
+
+              <button id="mfa-start-btn" type="button" class="btn btn-accent">Set up authenticator app</button>
+
+              <div id="mfa-setup-box" class="mfa-setup-box hidden">
+                <img id="mfa-qr-img" class="mfa-qr" alt="TOTP authenticator QR code" />
+                <div class="auth-form">
+                  <p class="field-hint">Scan this QR code with an authenticator app, or enter this secret key manually:</p>
+                  <div id="mfa-manual-secret" class="notice mono"></div>
+                  <form id="mfa-confirm-form" class="row-inline">
+                    <input name="code" class="input mono" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" required aria-label="6-digit verification code" />
+                    <button type="submit" class="btn btn-primary">Verify and enable</button>
+                  </form>
+                </div>
+              </div>
+
+              <div id="recovery-codes-box" class="hidden">
+                <div class="notice notice-warning">Save these single-use recovery codes now. They are stored hashed and will not be shown again.</div>
+                <div id="recovery-grid" class="recovery-grid"></div>
+              </div>
+
+              <form id="mfa-disable-form" class="auth-form hidden">
+                <p class="field-hint">Disabling MFA requires your current password and a live authenticator code.</p>
+                <div class="form-grid-2">
+                  <input name="currentPassword" class="input" type="password" placeholder="Current password" required autocomplete="current-password" aria-label="Current password" />
+                  <input name="code" class="input mono" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" required aria-label="Current 6-digit code" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-danger">Disable MFA</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card-section">
+              <h2>Change password</h2>
+              <p class="card-desc">Changing your password signs out all other active sessions automatically.</p>
+              <form id="password-form" class="auth-form">
+                <div class="field">
+                  <label class="label" for="currentPassword">Current password</label>
+                  <input id="currentPassword" name="currentPassword" class="input" type="password" required autocomplete="current-password" />
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="label" for="newPassword">New password</label>
+                    <input id="newPassword" name="newPassword" class="input" type="password" minlength="12" maxlength="128" required autocomplete="new-password" />
+                  </div>
+                  <div class="field">
+                    <label class="label" for="confirmPassword">Confirm new password</label>
+                    <input id="confirmPassword" name="confirmPassword" class="input" type="password" minlength="12" maxlength="128" required autocomplete="new-password" />
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">Update password</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card-section">
+              <div class="panel-head">
+                <div>
+                  <h2>Active sessions</h2>
+                  <p class="card-desc">Sessions expire after 30 minutes of inactivity or 12 hours total.</p>
+                </div>
+                <button id="revoke-others-btn" type="button" class="btn btn-secondary btn-sm">Revoke other sessions</button>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Client</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Last seen</th>
+                      <th scope="col">Expires</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sessions-list"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card-section">
+              <h2>Privacy and data controls</h2>
+              <p class="card-desc">Manage optional consent, export your data in JSON, or review the <a class="text-link" href="/privacy">privacy notice</a>.</p>
+              <div class="auth-form">
+                <label class="checkbox-row">
+                  <input id="analytics-consent" type="checkbox" />
+                  <span>Allow optional, aggregated product-usage counts (never includes task titles, notes, or external trackers).</span>
+                </label>
+                <div class="row-inline">
+                  <button id="save-consent-btn" type="button" class="btn btn-secondary">Save preference</button>
+                  <a class="btn btn-secondary" href="/api/account/export">Download account export (JSON)</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="card-section danger-zone">
+              <h2>Delete account</h2>
+              <p class="card-desc">Permanently erase your account, encrypted tasks, notes, projects, and uploaded attachments.</p>
+              <form id="delete-account-form" class="auth-form">
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label class="label" for="del-password">Current password</label>
+                    <input id="del-password" name="currentPassword" class="input" type="password" required autocomplete="current-password" />
+                  </div>
+                  <div class="field">
+                    <label class="label" for="del-confirm">Type DELETE MY ACCOUNT</label>
+                    <input id="del-confirm" name="confirmation" class="input mono" type="text" placeholder="DELETE MY ACCOUNT" required autocomplete="off" />
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-danger">Delete account permanently</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/settings.js"></script>
+  </body>
+</html>

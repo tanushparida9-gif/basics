@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verify email — Daybook</title>
+    <script src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+  </head>
+  <body data-auth-page="verify-email">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="auth-shell">
+      <header class="auth-header">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+          </span>
+          <span>Daybook</span>
+        </a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      </header>
+
+      <main id="main-content" class="auth-main">
+        <section class="auth-card enter">
+          <h1>Email verification</h1>
+          <p class="auth-subtitle">Confirming your verification token.</p>
+          <div id="verify-status" class="notice" role="status">Checking link...</div>
+          <div class="auth-footer">
+            <a class="text-link" href="/login">Continue to sign in</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/js/auth-pages.js"></script>
+  </body>
+</html>

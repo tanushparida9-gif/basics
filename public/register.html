@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create account — Daybook</title>
+    <script src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+  </head>
+  <body data-auth-page="register">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="auth-shell">
+      <header class="auth-header">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+          </span>
+          <span>Daybook</span>
+        </a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      </header>
+
+      <main id="main-content" class="auth-main">
+        <section class="auth-card enter">
+          <h1>Create account</h1>
+          <p class="auth-subtitle">Start with minimal data: name, email, and a strong password.</p>
+          <div id="form-notice" class="notice hidden" role="status"></div>
+
+          <form id="register-form" class="auth-form">
+            <div class="field">
+              <label class="label" for="displayName">Display name</label>
+              <input id="displayName" name="displayName" class="input" type="text" autocomplete="name" required maxlength="80" />
+            </div>
+            <div class="field">
+              <label class="label" for="email">Email address</label>
+              <input id="email" name="email" class="input" type="email" autocomplete="email" required maxlength="254" />
+            </div>
+            <div class="field">
+              <label class="label" for="password">Password</label>
+              <input id="password" name="password" class="input" type="password" autocomplete="new-password" required minlength="12" maxlength="128" />
+              <ul id="password-rules" class="rule-list">
+                <li data-rule="len">At least 12 characters</li>
+                <li data-rule="mix">3 of: lowercase, uppercase, number, symbol (or 16+ char passphrase)</li>
+              </ul>
+            </div>
+            <div class="field">
+              <label class="label" for="confirmPassword">Confirm password</label>
+              <input id="confirmPassword" name="confirmPassword" class="input" type="password" autocomplete="new-password" required minlength="12" maxlength="128" />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" name="analyticsConsent" />
+              <span>Optional: allow aggregated product-usage counts (never task content).</span>
+            </label>
+            <button id="submit-btn" type="submit" class="btn btn-primary btn-lg">Create account</button>
+          </form>
+
+          <div class="auth-footer">
+            <span>Already have an account? <a class="text-link" href="/login">Sign in</a></span>
+            <a class="text-link" href="/privacy">Read privacy notice</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/js/auth-pages.js"></script>
+  </body>
+</html>

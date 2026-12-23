@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin panel — Daybook</title>
+    <script src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="app-shell">
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <aside id="sidebar" class="sidebar" aria-label="Admin navigation">
+        <div class="sidebar-brand">
+          <a class="brand" href="/app">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+            </span>
+            <span>Daybook</span>
+          </a>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+        </div>
+
+        <nav class="sidebar-section">
+          <a href="/app" class="nav-item">
+            <span class="nav-icon" data-icon="list"></span>
+            <span>Back to tasks</span>
+          </a>
+          <a href="/settings" class="nav-item">
+            <span class="nav-icon" data-icon="settings"></span>
+            <span>Account and security</span>
+          </a>
+          <a href="/admin" class="nav-item active">
+            <span class="nav-icon" data-icon="shield"></span>
+            <span>Admin panel</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-footer">
+          <button id="logout-btn" type="button" class="nav-item">
+            <span class="nav-icon" data-icon="logout"></span>
+            <span>Sign out</span>
+          </button>
+          <div class="user-pill">
+            <span class="dot dot-moss"></span>
+            <span id="user-email" class="user-pill-email">Loading...</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="sidebar-toggle" class="icon-btn sidebar-toggle" type="button" aria-label="Open navigation">
+              <span data-icon="menu"></span>
+            </button>
+            <h1 class="topbar-title">Admin panel</h1>
+          </div>
+          <div class="topbar-right">
+            <button id="backup-btn" type="button" class="btn btn-secondary btn-sm">Create backup</button>
+          </div>
+        </header>
+
+        <main id="main-content" class="content">
+          <div id="admin-guard-notice" class="notice notice-error hidden" role="alert"></div>
+
+          <div id="admin-content" class="auth-form">
+            <section class="stat-row" aria-label="System overview">
+              <div class="stat-card">
+                <div class="stat-label">Accounts</div>
+                <div id="adm-users" class="stat-value">0</div>
+                <div id="adm-verified-note" class="stat-note">0 email verified</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">MFA enabled</div>
+                <div id="adm-mfa" class="stat-value">0</div>
+                <div class="stat-note">Protected accounts</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Active sessions</div>
+                <div id="adm-sessions" class="stat-value">0</div>
+                <div id="adm-locked-note" class="stat-note">0 currently locked</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Failed/denied events</div>
+                <div id="adm-alerts" class="stat-value">0</div>
+                <div class="stat-note">Past 24 hours</div>
+              </div>
+            </section>
+
+            <section class="card-section">
+              <h2>Security posture</h2>
+              <p class="card-desc">Least-privilege design: administrators cannot read private user tasks or decrypted notes.</p>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Control</th>
+                      <th scope="col">State</th>
+                    </tr>
+                  </thead>
+                  <tbody id="controls-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card-section">
+              <div class="panel-head">
+                <div>
+                  <h2>User directory</h2>
+                  <p class="card-desc">Lock compromised accounts or revoke active sessions.</p>
+                </div>
+                <input id="user-search" class="input" type="search" placeholder="Filter by email" aria-label="Filter users" />
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Account</th>
+                      <th scope="col">Role</th>
+                      <th scope="col">MFA</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="card-section">
+              <div class="panel-head">
+                <div>
+                  <h2>Security audit log</h2>
+                  <p class="card-desc">Latest 100 events with secrets redacted and client IPs HMAC-hashed.</p>
+                </div>
+                <div class="row-inline">
+                  <select id="audit-outcome" class="select" aria-label="Filter by outcome">
+                    <option value="">All outcomes</option>
+                    <option value="success">Success</option>
+                    <option value="failure">Failure</option>
+                    <option value="denied">Denied</option>
+                  </select>
+                  <input id="audit-event" class="input" type="search" placeholder="Event prefix" aria-label="Filter by event type" />
+                </div>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Time</th>
+                      <th scope="col">Event</th>
+                      <th scope="col">Outcome</th>
+                      <th scope="col">Actor</th>
+                      <th scope="col">IP hash</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

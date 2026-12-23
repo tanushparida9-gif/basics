@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy notice — Daybook</title>
+    <script src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+          </span>
+          <span>Daybook</span>
+        </a>
+        <div class="site-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+          <a class="header-login" href="/login">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="/register">Create account</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="doc-page">
+      <h1>Privacy notice</h1>
+      <p class="muted">Last updated: December 23, 2026</p>
+
+      <h2>What data we collect</h2>
+      <ul>
+        <li>Account identity: email address, display name, and an Argon2id password hash.</li>
+        <li>Workspace content: task titles, projects, due dates, priorities, AES-256-GCM encrypted notes, optional external links, and verified attachments you upload.</li>
+        <li>Security telemetry: hashed session tokens, truncated HMAC-hashed IP addresses, user-agent strings, and redacted security audit events.</li>
+      </ul>
+
+      <h2>What we never do</h2>
+      <ul>
+        <li>We do not embed third-party analytics scripts, advertising trackers, or external font CDNs.</li>
+        <li>We do not send MFA secrets to external QR code generators.</li>
+        <li>Administrators do not have endpoints to read private user task contents or decrypted notes.</li>
+      </ul>
+
+      <h2>Your controls</h2>
+      <p>In Account and security settings, you can manage optional consent preferences, export all account data as JSON or tasks as CSV, revoke active sessions, and permanently delete your account along with stored attachments.</p>
+
+      <h2>Retention and backups</h2>
+      <p>Deleted accounts are removed immediately from the primary database and file storage. Point-in-time database snapshots stored in the backups directory should follow your deployment operator's retention schedule.</p>
+    </main>
+
+    <script type="module" src="/js/landing.js"></script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daybook — Private to-do tasks built for durable security</title>
+    <meta name="description" content="A calm, security-hardened to-do workspace with Argon2id authentication, TOTP MFA, field-level encryption, and full data ownership." />
+    <script src="/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 8.5l3 3 6-6.5" />
+            </svg>
+          </span>
+          <span>Daybook</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#security">Security</a>
+          <a href="#controls">Controls</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+
+        <div class="site-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme"></button>
+          <a class="header-login" href="/login">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="/register">Create account</a>
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#security">Security</a>
+      <a href="#controls">Controls</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/login">Sign in</a>
+      <a class="btn btn-primary" href="/register">Create account</a>
+    </div>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="hero-copy enter">
+          <h1 class="hero-title">Daily task lists built with verifiable security</h1>
+          <p class="hero-sub">
+            Daybook keeps personal tasks, encrypted notes, and attachments in a single calm ledger backed by Argon2id, TOTP MFA, strict CSP, and audited access controls.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/register">Create account</a>
+            <a class="btn btn-secondary btn-lg" href="#security">Review security model</a>
+          </div>
+          <div class="hero-meta">
+            <span><kbd class="kbd">N</kbd> Quick add</span>
+            <span><kbd class="kbd">/</kbd> Search</span>
+            <span><kbd class="kbd">X</kbd> Complete</span>
+          </div>
+        </div>
+
+        <div class="preview-frame enter enter-d1" aria-label="Interactive Daybook workspace preview">
+          <div class="preview-inner">
+            <div class="preview-topbar">
+              <div class="preview-topbar-title">
+                <span class="dot dot-moss"></span>
+                <span>Tuesday, December 23</span>
+              </div>
+              <div class="preview-topbar-meta">
+                <span>Interactive preview</span>
+              </div>
+            </div>
+
+            <div class="preview-body">
+              <div class="preview-stats">
+                <div class="preview-stat">
+                  <div class="preview-stat-label">Open</div>
+                  <div id="preview-open-count" class="preview-stat-value">3</div>
+                </div>
+                <div class="preview-stat">
+                  <div class="preview-stat-label">Completed</div>
+                  <div id="preview-done-count" class="preview-stat-value">2</div>
+                </div>
+                <div class="preview-stat">
+                  <div class="preview-stat-label">Encryption</div>
+                  <div class="preview-stat-value">AES</div>
+                </div>
+              </div>
+
+              <div class="preview-list">
+                <button type="button" class="preview-task" data-preview-task aria-pressed="false">
+                  <span class="preview-check" aria-hidden="true">
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+                  </span>
+                  <span class="preview-task-code">DB-014</span>
+                  <span class="preview-task-title">Rotate staging encryption key</span>
+                  <span class="preview-task-due">Today</span>
+                </button>
+                <button type="button" class="preview-task" data-preview-task aria-pressed="false">
+                  <span class="preview-check" aria-hidden="true">
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+                  </span>
+                  <span class="preview-task-code">DB-015</span>
+                  <span class="preview-task-title">Verify TOTP recovery codes</span>
+                  <span class="preview-task-due">Dec 24</span>
+                </button>
+                <button type="button" class="preview-task" data-preview-task aria-pressed="false">
+                  <span class="preview-check" aria-hidden="true">
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+                  </span>
+                  <span class="preview-task-code">DB-016</span>
+                  <span class="preview-task-title">Archive quarterly backup</span>
+                  <span class="preview-task-due">Dec 26</span>
+                </button>
+                <button type="button" class="preview-task is-done" data-preview-task aria-pressed="true">
+                  <span class="preview-check" aria-hidden="true">
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
+                  </span>
+                  <span class="preview-task-code">DB-013</span>
+                  <span class="preview-task-title">Review dependency audit output</span>
+                  <span class="preview-task-due">Done</span>
+                </button>
+              </div>
+
+              <div class="preview-chart-card">
+                <div class="preview-chart-head">
+                  <span class="preview-chart-title">Weekly completions</span>
+                  <span class="preview-chart-delta">Click a task above to test</span>
+                </div>
+                <div id="preview-chart"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="band">
+        <div class="band-inner">
+          <div class="section-head">
+            <h2>Security controls built into every layer</h2>
+            <p>No application can be guaranteed completely immune to risk. Daybook relies on standard cryptography, strict server-side enforcement, and continuous testing.</p>
+          </div>
+
+          <div class="arch-grid">
+            <article class="arch-card">
+              <h3>Account protection</h3>
+              <p>Argon2id password hashing, 12-character policy checks, RFC 6238 TOTP MFA with replay protection, hashed single-use recovery codes, and brute-force lockout safeguards.</p>
+            </article>
+            <article class="arch-card">
+              <h3>Isolated data storage</h3>
+              <p>Every query enforces user ownership in SQL with parameterized statements. Private task notes and MFA secrets are encrypted with AES-256-GCM before reaching disk.</p>
+            </article>
+            <article class="arch-card">
+              <h3>Strict browser defenses</h3>
+              <p>Zero third-party scripts, zero inline scripts, zero unsafe HTML injection sinks, strict Content-Security-Policy, frame-ancestors none, synchronizer CSRF tokens, and SameSite HttpOnly cookies.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="controls" class="band">
+        <div class="band-inner">
+          <div class="section-head">
+            <h2>Verification checklist</h2>
+            <p>Core controls shipped in the server and covered by automated regression tests.</p>
+          </div>
+
+          <div class="control-table-wrap">
+            <table class="control-table">
+              <thead>
+                <tr>
+                  <th scope="col">Protection area</th>
+                  <th scope="col">Implementation</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Password hashing</td>
+                  <td>Argon2id (19 MiB, t=2, p=1) with timing-equalized unknown-user verify</td>
+                  <td>Enforced</td>
+                </tr>
+                <tr>
+                  <td>Multi-factor authentication</td>
+                  <td>TOTP generated locally as SVG QR; mandatory for administrator access</td>
+                  <td>Enforced</td>
+                </tr>
+                <tr>
+                  <td>Injection and XSS prevention</td>
+                  <td>Parameterized SQLite queries, strict Zod schemas, DOM textContent API</td>
+                  <td>Enforced</td>
+                </tr>
+                <tr>
+                  <td>CSRF and session safety</td>
+                  <td>Per-session synchronizer token, Origin check, idle and absolute expiry</td>
+                  <td>Enforced</td>
+                </tr>
+                <tr>
+                  <td>File upload validation</td>
+                  <td>2 MB cap, magic-byte inspection, UUID filenames outside public/</td>
+                  <td>Enforced</td>
+                </tr>
+                <tr>
+                  <td>Privacy and data rights</td>
+                  <td>Minimal data collection, consent toggle, JSON export, account erasure</td>
+                  <td>Enforced</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="band-inner">
+          <div class="cta-strip">
+            <div>
+              <h2>Start your ledger</h2>
+              <p>Create an account, verify your email, and enable authenticator MFA in Settings.</p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="/register">Create account</a>
+              <a class="btn btn-secondary btn-lg" href="/login">Sign in</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Daybook — Built with privacy by design</span>
+        <div class="footer-links">
+          <a href="#security">Security</a>
+          <a href="/privacy">Privacy notice</a>
+          <a href="/login">Sign in</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/landing.js"></script>
+  </body>
+</html>

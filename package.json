@@ -1,0 +1,26 @@
+{
+  "name": "daybook-secure-tasks",
+  "version": "1.0.0",
+  "description": "Security-focused, calm to-do task workspace built with Node.js, SQLite, strict CSP, Argon2id, and TOTP MFA.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "security:scan": "node scripts/security-scan.mjs",
+    "audit": "npm audit --audit-level=moderate",
+    "backup": "node scripts/backup.mjs",
+    "seed:admin": "node scripts/seed-admin.mjs"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.0.2",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  }
+}
